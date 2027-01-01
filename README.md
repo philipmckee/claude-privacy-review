@@ -1,6 +1,6 @@
 # Claude privacy review
 
-Philip McKee · Independent field guide · 1 January 2027 · Release candidate 0.2.0-rc1
+Philip McKee · Independent field guide · 1 January 2027 · Release candidate 0.2.0-rc2
 
 A narrow, local check for a known Sift request pattern in Claude Desktop on macOS, with an iPhone checklist and a [supplier exercise](Supplier-review.md). Independent of Anthropic and Sift. Start with [the vendor notice](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider).
 
@@ -22,7 +22,7 @@ Run `/bin/bash validate.sh` from the extracted folder for the offline tests. Add
 /bin/bash check.sh
 ```
 
-The check reads the first 256 KiB of each regular 16-hex-digit file ending in `_0` under `~/Library/Application Support/Claude/Cache/Cache_Data`. It searches for HTTPS image URLs under s-cdn.anthropic.com/images/ ending in .gif followed by a query string. It skips symbolic links to files and refuses symbolic links in the cache directory path below your home folder. It does not scan browsers, other accounts, backups or live traffic. Run only on a trusted local filesystem. Changing cache contents, alternate formats and encodings can affect counts. Multiple matches may refer to a single event.
+The check reads the first 256 KiB of each regular 16-hex-digit file ending in `_0` under `~/Library/Application Support/Claude/Cache/Cache_Data`. It searches for HTTPS image URLs under s-cdn.anthropic.com/images/ ending in .gif followed by a query string. It skips symbolic links to files and rejects directory links below your home folder with one exception. If Cache points exactly to the relative name Cache.noindex, the checker opens that sibling directory directly. It rejects a second link at Cache.noindex or Cache_Data. It does not scan browsers, other accounts, backups or live traffic. Run only on a trusted local filesystem. Changing cache contents, alternate formats and encodings can affect counts. Multiple matches may refer to a single event.
 
 | Output | How to interpret it |
 |---|---|

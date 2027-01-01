@@ -9,6 +9,12 @@ my $dir = $ENV{HOME};
 incomplete("An absolute home path is required.") unless $dir =~ m{^/};
 for my $part ('Library','Application Support','Claude','Cache','Cache_Data') {
     $dir .= "/$part";
+    if ($part eq 'Cache' && -l $dir) {
+        my $target = readlink($dir);
+        incomplete("Unexpected cache link.") unless defined($target) && $target eq 'Cache.noindex';
+        # Use the fixed sibling directly. Never traverse the link itself.
+        $dir .= '.noindex';
+    }
     incomplete("A cache path component is a symlink.") if -l $dir;
 }
 opendir(my $dh, $dir) or incomplete("Standard Claude Desktop cache absent or inaccessible.");

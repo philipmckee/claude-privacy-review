@@ -78,6 +78,42 @@ class Check(unittest.TestCase):
         parent.symlink_to(target)
         self.check(2)
 
+    def noindex(self):
+        self.fake('New session - Claude')
+        cache=self.folder.parent
+        target=cache.rename(cache.with_name('Cache.noindex'))
+        cache.symlink_to('Cache.noindex')
+        return cache,target
+
+    def test_noindex(self):
+        self.noindex()
+        self.assertIn('title: generic',self.check())
+
+    def test_noindex_chain(self):
+        cache,target=self.noindex()
+        target.rename(cache.with_name('PRIVATE'))
+        target.symlink_to('PRIVATE')
+        self.check(2)
+
+    def test_noindex_data_link(self):
+        cache,target=self.noindex()
+        data=target/'Cache_Data'
+        data.rename(target/'PRIVATE')
+        data.symlink_to('PRIVATE')
+        self.check(2)
+
+    def test_alternate_targets(self):
+        cache,target=self.noindex()
+        for value in (str(target),'../Claude/Cache.noindex','./Cache.noindex','Cache.noindex/'):
+            cache.unlink()
+            cache.symlink_to(value)
+            self.check(2)
+
+    def test_dangling_noindex(self):
+        cache,target=self.noindex()
+        target.rename(cache.with_name('PRIVATE'))
+        self.check(2)
+
     def test_title_url(self):
         self.fake('https://claude.ai/chat/PRIVATE')
         self.assertIn('chat path: no',self.check())

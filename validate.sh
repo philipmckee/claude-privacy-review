@@ -9,7 +9,7 @@ if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != "--local" ]; }; then
   echo 'Usage: /bin/bash validate.sh [--local]' >&2
   exit 2
 fi
-echo "Claude privacy review 0.2.0-rc1 | $(uname -s) $(uname -m)"
+echo "Claude privacy review 0.2.0-rc2 | $(uname -s) $(uname -m)"
 if [ "$(uname -s)" = Darwin ]; then /usr/bin/sw_vers -productVersion; fi
 if [ ! -x /usr/bin/perl ]; then echo "Missing system Perl. Inconclusive."; exit 2; fi
 /usr/bin/perl -e 'print "Perl $^V\n"'
@@ -40,6 +40,14 @@ run_test 0 'matches: 0' 'no match'
 ln -s "$file" "$base/0123456789abcdef_1" 
 ln -s "$file" "$base/abcdef0123456789_0"
 run_test 2 'Read: 1 | Skipped: 1' 'symlink and filename filters'
+cache="${base%/Cache_Data}"
+mv "$cache" "$cache.noindex"
+ln -s Cache.noindex "$cache"
+rm "$cache.noindex/Cache_Data/abcdef0123456789_0"
+run_test 0 'Read: 1 | Skipped: 0' 'relative Cache.noindex link'
+mv "$cache.noindex" "$cache.other"
+ln -s Cache.other "$cache.noindex"
+run_test 2 'Inconclusive' 'reject chained cache link'
 echo 'PASS offline validation'
 if [ "${1:-}" = --local ]; then
   echo 'Running the read-only local check. Keep output private.'
