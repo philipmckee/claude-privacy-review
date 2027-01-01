@@ -1,6 +1,6 @@
 # Claude privacy review
 
-Philip McKee · Independent field guide · 1 January 2027 · Release candidate 0.2.0-rc2
+Philip McKee · Independent field guide · 1 January 2027 · Release 0.2.0
 
 A narrow, local check for a known Sift request pattern in Claude Desktop on macOS, with an iPhone checklist and a [supplier exercise](Supplier-review.md). Independent of Anthropic and Sift. Start with [the vendor notice](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider).
 
@@ -42,7 +42,7 @@ Record the current version from Claude’s in-app information menu. Anthropic re
 
 ## Reproducibility
 
-The original Mac review used Perl at the command line. This edition removes the private title preview and dates, recognises the generic heading “New session - Claude” and adds a Bash launcher. The original exercise involved two Macs. This release adds integrity checks, synthetic validation and stricter handling of page references. The packaged scripts were tested with synthetic records on Linux. Native macOS validation of this release is pending. With Python 3.8+ available, run `python3 test_check.py` for offline tests using a temporary fake home folder. Python is optional.
+The original Mac review used Perl at the command line. This edition removes the private title preview and dates, recognises the generic heading “New session - Claude” and adds a Bash launcher. The original exercise involved two Macs. This release adds integrity checks, synthetic validation and stricter handling of page references. The packaged scripts were tested with synthetic records on Linux. On an Apple silicon Mac, all seven offline tests passed and the read-only scan completed without skips. The validator displays 0.2.0-rc2 because the tested scripts are unchanged. With Python 3.8+ available, run `python3 test_check.py` for offline tests using a temporary fake home folder. Python is optional.
 
 [Case notes and related work](Method.md) · [Supplier review worksheet](Supplier-review.md)
 
